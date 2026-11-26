@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hermes INGOUAKA — Le Journal · Portfolio 2026</title>
+  <meta name="description" content="Portfolio de Hermes INGOUAKA, étudiant en BTS SIO option SISR à l'école Schola Nova, une école à Paris dans le 19e, en alternance à Boulogne-Billancourt. Expériences, certifications, projets et veille — présentés noir sur blanc, comme un journal." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f6f1e6'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23211b12'%3EHI%3C/text%3E%3Crect x='10' y='50' width='44' height='3' fill='%23b7451b'/%3E%3C/svg%3E" />
+  <script>
+    /* Anti-flash : applique le thème enregistré avant le premier rendu */
+    try { if (localStorage.getItem('hi-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ═══════════════════════════════════════════════
+       LE JOURNAL — portfolio de Hermes INGOUAKA
+       Direction : éditorial papier, encre & filets fins
+       ═══════════════════════════════════════════════ */
+
+    :root {
+      --paper: #f6f1e6;
+      --paper-2: #efe8d7;
+      --ink: #211b12;
+      --ink-soft: #6f6552;
+      --rule: rgba(33, 27, 18, .16);
+      --rule-strong: rgba(33, 27, 18, .58);
+      --accent: #b7451b;
+      --hl: rgba(243, 213, 106, .55);
+      --shadow: 0 12px 28px rgba(33, 27, 18, .10);
+      --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --sans: 'Work Sans', 'Helvetica Neue', Arial, sans-serif;
+      --hand: 'Caveat', 'Segoe Script', cursive;
+      --nav-h: 58px;
+    }
+
+    [data-theme='dark'] {
+      --paper: #17130d;
+      --paper-2: #201a12;
+      --ink: #ebe1cc;
+      --ink-soft: #a2967e;
+      --rule: rgba(235, 225, 204, .15);
+      --rule-strong: rgba(235, 225, 204, .5);
+      --accent: #e0672c;
+      --hl: rgba(224, 103, 44, .26);
+      --shadow: 0 12px 28px rgba(0, 0, 0, .35);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 1rem/1.75 var(--sans);
+      transition: background .4s ease, color .4s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent); color: var(--paper); }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    sup { font-size: .55em; }
+
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 26px; }
+    section { padding: 78px 0 64px; scroll-margin-top: calc(var(--nav-h) + 14px); }
+
+    /* ── Apparitions douces au défilement ─────────── */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { animation: none !important; transition: none !important; }
+    }
+
+    /* ── Surligneur jaune ─────────────────────────── */
+    .hl {
+      background: linear-gradient(100deg, transparent 1%, var(--hl) 3%, var(--hl) 97%, transparent 99%);
+      padding: 0 .12em;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    /* ── En-tête de rubrique, façon une ───────────── */
+    .sec-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 42px; }
+    .sec-no {
+      font: 600 .72rem/1 var(--sans);
+      letter-spacing: .22em;
+      color: var(--accent);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .sec-head h2 {
+      font-family: var(--serif);
+      font-weight: 540;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      letter-spacing: -.01em;
+      font-variation-settings: 'opsz' 100;
+    }
+    .sec-head::after { content: ''; flex: 1; border-top: 1px solid var(--rule); transform: translateY(-6px); }
+    .sec-intro { max-width: 620px; color: var(--ink-soft); font-size: .98rem; margin: -26px 0 40px; }
+
+    /* ── Barre de navigation ──────────────────────── */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: color-mix(in srgb, var(--paper) 90%, transparent);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      border-bottom: 1px solid var(--rule);
+      transition: background .4s ease;
+    }
+    .topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--nav-h); }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; white-space: nowrap; }
+    .brand-name { font: 600 1.02rem/1 var(--serif); letter-spacing: .01em; white-space: nowrap; }
+    .brand-no { font: 500 .66rem/1 var(--sans); letter-spacing: .18em; color: var(--ink-soft); text-transform: uppercase; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
+    .nav-links a {
+      font: 500 .7rem/1 var(--sans);
+      letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+      text-decoration: none; color: var(--ink-soft);
+      padding: 6px 0; border-bottom: 1px solid transparent;
+      transition: color .25s, border-color .25s;
+    }
+    .nav-links a:hover { color: var(--accent); border-color: var(--accent); }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .night-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--rule-strong); background: none; color: var(--ink);
+      cursor: pointer; font-size: .82rem; display: grid; place-items: center;
+      transition: background .25s, color .25s, transform .25s;
+    }
+    .night-btn:hover { background: var(--ink); color: var(--paper); transform: rotate(12deg); }
+    .burger { display: none; background: none; border: 1px solid var(--rule-strong); border-radius: 6px; width: 34px; height: 34px; cursor: pointer; color: var(--ink); font-size: .9rem; }
+
+    /* ── Manchette (hero) ─────────────────────────── */
+    .hero { padding-top: 34px; }
+    .dateline {
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong);
+      padding: 9px 2px;
+      font: 500 .64rem/1.5 var(--sans); letter-spacing: .2em; text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .nameplate { text-align: center; padding: 30px 0 8px; position: relative; }
+    .nameplate .over { font: italic 500 clamp(1rem, 2.2vw, 1.3rem)/1 var(--serif); color: var(--ink-soft); }
+    .nameplate h1 {
+      font-family: var(--serif);
+      font-weight: 560;
+      font-variation-settings: 'opsz' 144;
+      font-size: clamp(3rem, 10.5vw, 7.6rem);
+      line-height: .98;
+      letter-spacing: -.018em;
+      margin: 10px 0 14px;
+    }
+    .nameplate .subtitle { font: italic 400 clamp(1rem, 2.4vw, 1.35rem)/1.4 var(--serif); color: var(--ink-soft); }
+
+    /* Annotation manuscrite près du nom */
+    .anno-hero {
+      position: absolute; right: 2%; top: 14px; width: 128px;
+      font: 600 1.35rem/1.15 var(--hand); color: var(--accent);
+      transform: rotate(4deg); text-align: center;
+    }
+    .anno-hero svg { width: 84px; margin-top: 2px; transform: rotate(-6deg); display: block; margin-left: auto; }
+    .hand-arrow { color: var(--accent); }
+
+    .hero-grid { display: grid; grid-template-columns: 1.45fr .9fr; gap: 56px; align-items: start; padding: 44px 0 10px; }
+    .kicker {
+      font: italic 500 1.05rem/1.4 var(--serif); color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .headline {
+      font-family: var(--serif); font-weight: 500;
+      font-variation-settings: 'opsz' 120;
+      font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+      line-height: 1.18; letter-spacing: -.012em;
+      margin-bottom: 22px;
+    }
+    .hero-sub { color: var(--ink-soft); max-width: 560px; margin-bottom: 30px; }
+    .hero-sub b { color: var(--ink); font-weight: 600; }
+    .hero-tags {
+      display: flex; flex-wrap: wrap; gap: 8px 0;
+      font: 500 .7rem/1.6 var(--sans); letter-spacing: .16em; text-transform: uppercase;
+      color: var(--ink-soft); margin-bottom: 34px;
+    }
+    .hero-tags span + span::before { content: '·'; margin: 0 12px; color: var(--accent); }
+    .hero-btns { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .btn-ink {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--ink); color: var(--paper);
+      border: 1px solid var(--ink); border-radius: 2px;
+      padding: 13px 22px; text-decoration: none;
+      font: 600 .72rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase;
+      transition: background .25s, border-color .25s;
+    }
+    .btn-ink:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-line {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: none; color: var(--ink);
+      border: 1px solid var(--rule-strong); border-radius: 2px;
+      padding: 13px 22px; text-decoration: none;
+      font: 600 .72rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase;
+      transition: background .25s, color .25s, border-color .25s;
+    }
+    .btn-line:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .link-quiet {
+      font: italic 500 .95rem/1 var(--serif); color: var(--ink-soft);
+      text-decoration: none; border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 2px; transition: color .25s, border-color .25s;
+    }
+    .link-quiet:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Sommaire, comme en première page */
+    .toc { border: 1px solid var(--rule-strong); padding: 26px 28px 22px; position: relative; }
+    .toc::after {
+      content: 'Sommaire — à découper'; position: absolute; top: -9px; right: 18px;
+      background: var(--paper); padding: 0 10px;
+      font: 500 .6rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft);
+      transition: background .4s ease;
+    }
+    .toc h3 { font: italic 550 1.25rem/1 var(--serif); margin-bottom: 16px; }
+    .toc ol { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+    .toc a {
+      display: flex; align-items: baseline; gap: 10px; text-decoration: none;
+      font: 400 .86rem/1.9 var(--sans); color: var(--ink);
+      transition: color .2s;
+    }
+    .toc a:hover { color: var(--accent); }
+    .toc .t-no { font: 600 .64rem/2 var(--sans); letter-spacing: .12em; color: var(--accent); }
+    .toc .t-dots { flex: 1; border-bottom: 1px dotted var(--rule-strong); transform: translateY(-4px); }
+    .toc .t-pg { font: 500 .66rem/2 var(--sans); letter-spacing: .1em; color: var(--ink-soft); }
+
+    /* ── À propos ─────────────────────────────────── */
+    .about-grid { display: grid; grid-template-columns: 1.25fr .85fr; gap: 60px; align-items: start; }
+    .about-text p { margin-bottom: 20px; }
+    .about-text p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--rule-strong); transition: border-color .2s; }
+    .about-text p a:hover { border-color: var(--accent); }
+    .dropcap::first-letter {
+      font-family: var(--serif); font-weight: 600;
+      font-size: 3.6em; float: left; line-height: .78;
+      padding: 6px 12px 0 0; color: var(--accent);
+    }
+    .press-card {
+      border: 1px solid var(--rule-strong); background: var(--paper-2);
+      padding: 18px; transition: background .4s ease, box-shadow .3s ease;
+    }
+    .press-card:hover { box-shadow: var(--shadow); }
+    .press-photo {
+      aspect-ratio: 4 / 4.6; background: var(--paper);
+      border: 1px solid var(--rule); display: grid; place-items: center; position: relative;
+      transition: background .4s ease;
+    }
+    .press-photo .hi {
+      font: 600 clamp(3rem, 6vw, 4.6rem)/1 var(--serif);
+      font-variation-settings: 'opsz' 144; letter-spacing: .04em;
+    }
+    .press-photo .hi em { color: var(--accent); font-style: normal; }
+    .press-photo::after {
+      content: 'Photo de presse — à paraître'; position: absolute; bottom: 12px; left: 0; right: 0;
+      text-align: center; font: 500 .58rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft);
+    }
+    .press-caption { font: italic 400 .92rem/1.5 var(--serif); color: var(--ink-soft); padding: 14px 6px 4px; }
+    .id-card { margin-top: 18px; border-top: 1px solid var(--rule-strong); padding-top: 14px; }
+    .id-card dl { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; }
+    .id-card dt { font: 600 .62rem/2.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+    .id-card dd { font: 400 .9rem/2.2 var(--sans); }
+    .anno {
+      font: 600 1.3rem/1.25 var(--hand); color: var(--accent);
+      transform: rotate(-1.6deg);
+    }
+    .about-anno { margin-top: 10px; padding-left: 8px; display: flex; align-items: center; gap: 8px; }
+    .about-anno svg { width: 52px; flex: none; }
+
+    /* ── Compétences ──────────────────────────────── */
+    .skills-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
+    .skill-col h3 {
+      font: 600 .74rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .skill-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .skill-col li { font: 400 .9rem/1.5 var(--sans); padding-left: 18px; position: relative; color: var(--ink); }
+    .skill-col li::before { content: '—'; position: absolute; left: 0; color: var(--rule-strong); }
+    .skills-anno { text-align: center; margin-top: 44px; }
+    .skills-anno svg { width: 60px; transform: rotate(24deg); margin-bottom: -4px; }
+
+    /* ── Expériences ──────────────────────────────── */
+    .exp-item {
+      display: grid; grid-template-columns: 170px 1fr; gap: 34px;
+      padding: 34px 0; border-top: 1px solid var(--rule);
+    }
+    .exp-item:last-of-type { border-bottom: 1px solid var(--rule); }
+    .exp-date { font: 600 .68rem/1.9 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+    .exp-date b { display: block; color: var(--accent); font-weight: 600; }
+    .exp-body h3 { font: 550 1.35rem/1.3 var(--serif); letter-spacing: -.005em; margin-bottom: 2px; }
+    .exp-place { font: italic 400 .95rem/1.6 var(--serif); color: var(--ink-soft); margin-bottom: 12px; }
+    .exp-desc { font-size: .95rem; color: var(--ink-soft); max-width: 640px; margin-bottom: 14px; }
+    .exp-desc b { color: var(--ink); font-weight: 600; }
+    .exp-tasks { list-style: none; margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .exp-tasks li { font: 400 .88rem/1.6 var(--sans); padding-left: 20px; position: relative; }
+    .exp-tasks li::before { content: '·'; position: absolute; left: 4px; color: var(--accent); font-weight: 700; }
+    .exp-tags { font: 500 .68rem/1.8 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+    .exp-tags i { color: var(--accent); font-style: normal; margin: 0 6px; }
+
+    /* ── Certifications ───────────────────────────── */
+    .certs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .cert-card {
+      border: 1px solid var(--rule); padding: 26px 28px 22px;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .cert-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--rule-strong); }
+    .cert-issuer { font: 600 .64rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+    .cert-card h3 { font: 550 1.18rem/1.35 var(--serif); }
+    .cert-note { font: italic 400 .9rem/1.55 var(--serif); color: var(--ink-soft); flex: 1; }
+    .cert-status { display: flex; align-items: center; gap: 9px; font: 500 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin-top: 10px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+    .dot.ok { background: var(--accent); }
+    .dot.wip { border: 1.5px solid var(--accent); }
+    .certs-anno { margin-top: 26px; text-align: right; }
+
+    /* ── Projets ──────────────────────────────────── */
+    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .proj-card {
+      border: 1px solid var(--rule); padding: 26px 26px 22px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .proj-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--rule-strong); }
+    .proj-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .proj-no { font: italic 600 2.2rem/1 var(--serif); color: var(--accent); font-variation-settings: 'opsz' 144; }
+    .proj-ctx { font: 500 .6rem/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); text-align: right; }
+    .proj-card h3 { font: 550 1.25rem/1.3 var(--serif); }
+    .proj-card p { font-size: .9rem; color: var(--ink-soft); flex: 1; }
+    .proj-tags { font: 500 .66rem/1.8 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+    .proj-more { font: italic 500 .92rem/1 var(--serif); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule-strong); align-self: start; padding-bottom: 2px; transition: color .2s, border-color .2s; }
+    .proj-more:hover { color: var(--accent); border-color: var(--accent); }
+    .proj-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 34px; flex-wrap: wrap; }
+
+    /* ── Veille ───────────────────────────────────── */
+    .press-list { border-top: 1px solid var(--rule-strong); }
+    .press-row {
+      display: grid; grid-template-columns: 240px 1fr auto; align-items: center; gap: 22px;
+      padding: 17px 10px; border-bottom: 1px solid var(--rule);
+      text-decoration: none; transition: background .25s ease, padding-left .25s ease;
+    }
+    .press-row:hover { background: color-mix(in srgb, var(--paper-2) 65%, transparent); padding-left: 20px; }
+    .press-row h3 { font: 550 1.05rem/1.3 var(--serif); }
+    .press-row .src { font: 400 .85rem/1.5 var(--sans); color: var(--ink-soft); }
+    .press-row .go { color: var(--accent); font-size: .95rem; transition: transform .25s ease; }
+    .press-row:hover .go { transform: translateX(5px); }
+    .veille-foot { margin-top: 34px; display: flex; justify-content: flex-start; }
+
+    /* ── CV ───────────────────────────────────────── */
+    .cv-block {
+      border: 1px solid var(--rule-strong); max-width: 620px; margin: 0 auto;
+      padding: 46px 40px 40px; text-align: center; position: relative;
+      transition: box-shadow .3s ease;
+    }
+    .cv-block:hover { box-shadow: var(--shadow); }
+    .cv-kicker { font: 600 .64rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .cv-block h3 { font: 550 1.6rem/1.3 var(--serif); margin-bottom: 10px; word-break: break-all; }
+    .cv-block p { font-size: .93rem; color: var(--ink-soft); max-width: 440px; margin: 0 auto 26px; }
+    .cv-anno { margin-top: 18px; }
+
+    /* ── Pied de page : la correspondance ─────────── */
+    footer {
+      background: var(--ink); color: var(--paper);
+      padding: 80px 0 34px; margin-top: 40px;
+      transition: background .4s ease, color .4s ease;
+    }
+    footer .sec-no { color: var(--paper); opacity: .7; }
+    .foot-kicker { font: italic 500 1.05rem/1.4 var(--serif); opacity: .75; margin-bottom: 8px; }
+    .foot-title { font: 500 clamp(1.6rem, 3.4vw, 2.4rem)/1.2 var(--serif); letter-spacing: -.01em; margin-bottom: 34px; }
+    .foot-email {
+      display: inline-block; font: italic 550 clamp(1.35rem, 3.6vw, 2.3rem)/1.2 var(--serif);
+      color: var(--paper); text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--paper) 45%, transparent);
+      padding-bottom: 4px; transition: color .25s, border-color .25s;
+      margin-bottom: 36px; word-break: break-all;
+    }
+    .foot-email:hover { color: var(--accent); border-color: var(--accent); }
+    .foot-rows { display: flex; flex-wrap: wrap; gap: 14px 44px; margin-bottom: 44px; }
+    .foot-item { display: flex; align-items: center; gap: 12px; font: 400 .92rem/1.5 var(--sans); color: var(--paper); text-decoration: none; opacity: .85; transition: opacity .2s, color .2s; }
+    .foot-item i { color: var(--accent); width: 18px; text-align: center; }
+    a.foot-item:hover { opacity: 1; color: var(--accent); }
+    .foot-bottom {
+      border-top: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+      padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 26px;
+      font: 400 .76rem/1.7 var(--sans); letter-spacing: .04em; opacity: .75;
+    }
+    .foot-bottom a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    .foot-bottom a:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ── Responsive ───────────────────────────────── */
+    @media (max-width: 1020px) {
+      .skills-cols { grid-template-columns: repeat(2, 1fr); }
+      .proj-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 920px) {
+      .nav-links {
+        display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+        background: var(--paper); border-bottom: 1px solid var(--rule);
+        flex-direction: column; align-items: flex-start; gap: 0;
+        padding: 10px 26px 16px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: .78rem; }
+      .burger { display: grid; place-items: center; }
+      .anno-hero { display: none; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .toc { max-width: 480px; }
+    }
+    @media (max-width: 700px) {
+      section { padding: 58px 0 46px; }
+      .exp-item { grid-template-columns: 1fr; gap: 8px; padding: 26px 0; }
+      .certs-grid { grid-template-columns: 1fr; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .press-row { grid-template-columns: 1fr; gap: 4px; padding: 15px 6px; }
+      .press-row .go { display: none; }
+      .cv-block { padding: 36px 24px 32px; }
+      .dateline { justify-content: center; }
+      .foot-bottom { flex-direction: column; }
+      .subtitle .dash { display: none; }
+    }
+    @media (max-width: 560px) {
+      .skills-cols { grid-template-columns: 1fr; }
+      .brand-no { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAVIGATION ══════════ -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#haut">
+      <span class="brand-name">Hermes INGOUAKA</span>
+      <span class="brand-no">Éd. 2026 · N° 02</span>
+    </a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#experiences">Expériences</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#veille">Veille</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="top-actions">
+      <button class="night-btn" id="nightBtn" title="Passer en mode nuit" aria-label="Basculer le mode nuit">
+        <span id="nightIcon" aria-hidden="true" style="font-size:1rem;line-height:1">☀︎</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Ouvrir le sommaire"><span aria-hidden="true" style="font-size:1.1rem;line-height:1">☰</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ MANCHETTE ══════════ -->
+<section class="hero" id="haut" style="padding-bottom: 30px;">
+  <div class="wrap">
+    <div class="dateline">
+      <span>Portfolio &amp; journal de bord</span>
+      <span id="todayDate">—</span>
+      <span>Villepinte (93) — France</span>
+    </div>
+
+    <div class="nameplate reveal">
+      <p class="over">Le portfolio de</p>
+      <h1>Hermes<br />INGOUAKA</h1>
+      <p class="subtitle"><span class="dash">—&nbsp;</span>Technicien support SAV en alternance<span class="dash">&nbsp;—</span></p>
+
+      <!-- Annotation manuscrite -->
+      <div class="anno-hero" aria-hidden="true">
+        oui, c'est<br />mon vrai nom&nbsp;!
+        <svg viewBox="0 0 100 80" class="hand-arrow" fill="none">
+          <path d="M88 6 C 64 26, 52 44, 22 66" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M38 60 L20 68 L40 74" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div class="reveal">
+        <p class="kicker">Étudiant en BTS SIO, option SISR — deuxième année, en alternance.</p>
+        <p class="headline">Des réseaux bien dessinés, des serveurs bien réglés, et tout ça raconté noir sur blanc.</p>
+        <p class="hero-sub">
+          Bienvenue sur mon portfolio — la version papier. Ici, pas de néons, pas de glitch, pas de curseur
+          qui clignote : de l'encre, des filets fins et des rubriques, comme dans un vrai journal.
+          Dedans : <b>mon alternance</b>, <b>mes certifications</b>, <b>mes projets</b> et <b>ma veille</b>,
+          mis à jour au fil de l'eau.
+        </p>
+        <div class="hero-tags">
+          <span>BTS SIO — SISR</span>
+          <span>2<sup>e</sup> année</span>
+          <span>Villepinte (93)</span>
+          <span>26 ans</span>
+        </div>
+        <div class="hero-btns">
+          <a href="#apropos" class="btn-ink">Lire de haut en bas <i class="fas fa-arrow-down"></i></a>
+          <a href="#projets" class="btn-line">Voir mes projets</a>
+        </div>
+      </div>
+
+      <aside class="toc reveal" aria-label="Sommaire">
+        <h3>Au sommaire</h3>
+        <ol>
+          <li><a href="#apropos"><span class="t-no">01</span> À propos <span class="t-dots"></span> <span class="t-pg">p. 01</span></a></li>
+          <li><a href="#competences"><span class="t-no">02</span> Compétences <span class="t-dots"></span> <span class="t-pg">p. 02</span></a></li>
+          <li><a href="#experiences"><span class="t-no">03</span> Expériences &amp; formation <span class="t-dots"></span> <span class="t-pg">p. 03</span></a></li>
+          <li><a href="#certifications"><span class="t-no">04</span> Certifications <span class="t-dots"></span> <span class="t-pg">p. 04</span></a></li>
+          <li><a href="#projets"><span class="t-no">05</span> Projets <span class="t-dots"></span> <span class="t-pg">p. 05</span></a></li>
+          <li><a href="#veille"><span class="t-no">06</span> Veille technologique <span class="t-dots"></span> <span class="t-pg">p. 06</span></a></li>
+          <li><a href="#cv"><span class="t-no">07</span> Le CV, en pièce jointe <span class="t-dots"></span> <span class="t-pg">p. 07</span></a></li>
+          <li><a href="#contact"><span class="t-no">08</span> La correspondance <span class="t-dots"></span> <span class="t-pg">p. 08</span></a></li>
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 01 · À PROPOS ══════════ -->
+<section id="apropos">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 01</span><h2>À propos</h2></div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="dropcap">
+          Tout a commencé avec un vieil ordinateur traînant au fond du salon — démonté, remonté,
+          formaté plus de fois que je ne saurais le dire. Depuis, la curiosité n'est jamais retombée :
+          elle s'appelle aujourd'hui <span class="hl">BTS SIO, option SISR</span>, à l'école Schola Nova, une école à Paris, dans le 19<sup>e</sup>.
+        </p>
+        <p>
+          Sur cette page, je fais les choses à l'ancienne : des rubriques, des titres, des filets fins.
+          Vous y trouverez mon <a href="#experiences">alternance</a>, mes <a href="#certifications">certifications</a>,
+          mes <a href="#projets">projets</a> et ma <a href="#veille">veille technologique</a> —
+          écrits à la main, sans générateur de texte et sans effets holographiques.
+        </p>
+        <p>
+          <!-- À ajuster si besoin : la phrase sur l'alternance et le lab -->
+          En alternance à Boulogne-Billancourt le jour, sur un petit lab maison le soir :
+          j'apprends le métier sur de vraies infrastructures, je casse, je répare — et j'apprends le plus.
+        </p>
+      </div>
+      <div class="reveal">
+        <figure class="press-card">
+          <div class="press-photo">
+            <span class="hi">H<em>.</em>I<em>.</em></span>
+          </div>
+          <figcaption class="press-caption">
+            Hermes INGOUAKA, 26 ans, rédacteur en chef de ce journal — et futur administrateur système.
+          </figcaption>
+        </figure>
+        <div class="id-card">
+          <dl>
+            <dt>Nom</dt><dd>Hermes INGOUAKA</dd>
+            <dt>Âge</dt><dd>26 ans</dd>
+            <dt>Ville</dt><dd>Villepinte (93), France</dd>
+            <dt>Formation</dt><dd>BTS SIO — SISR, Schola Nova (Paris 19<sup>e</sup>)</dd>
+            <dt>Alternance</dt><dd>Boulogne-Billancourt (92)</dd>
+          </dl>
+        </div>
+        <div class="about-anno anno" aria-hidden="true">
+          <svg viewBox="0 0 100 80" class="hand-arrow" fill="none">
+            <path d="M10 8 C 34 24, 52 40, 78 62" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M62 58 L80 64 L72 46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          la photo officielle, c'est pour la prochaine édition&nbsp;!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 02 · COMPÉTENCES ══════════ -->
+<section id="competences">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 02</span><h2>Compétences</h2></div>
+    <p class="sec-intro reveal">Quatre cahiers, quatre rubriques. Les listes évoluent au fil des cours, de l'alternance et des soirées Linux.</p>
+
+    <div class="skills-cols reveal">
+      <div class="skill-col">
+        <h3>Réseaux</h3>
+        <ul>
+          <li>Switching &amp; routage</li>
+          <li>VLAN &amp; trunk 802.1Q</li>
+          <li>TCP/IP, DNS, DHCP</li>
+          <li>Cisco IOS (bases)</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>Systèmes</h3>
+        <ul>
+          <li>Windows Server</li>
+          <li>Active Directory</li>
+          <li>Debian / Ubuntu</li>
+          <li>Proxmox &amp; virtualisation</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>Sécurité</h3>
+        <ul>
+          <li>Sauvegardes 3-2-1</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>Outils &amp; atelier</h3>
+        <ul>
+          <li>Jira (tickets &amp; suivi)</li>
+          <li>VirtualBox / VMware</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="skills-anno anno reveal" aria-hidden="true">
+      <svg viewBox="0 0 100 80" class="hand-arrow" fill="none">
+        <path d="M50 74 C 46 52, 50 32, 58 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M44 22 L58 8 L64 26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      pas de barres de progression ici — en vrai, on apprend tous les jours.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 03 · EXPÉRIENCES ══════════ -->
+<section id="experiences">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 03</span><h2>Expériences &amp; formation</h2></div>
+    <p class="sec-intro reveal">La chronologie, du plus récent au plus ancien — comme aux informations.</p>
+
+    <!-- ⚠ À COMPLÉTER : remplacez « Entreprise partenaire » par le vrai nom de votre entreprise d'alternance -->
+    <article class="exp-item reveal">
+      <div class="exp-date"><b>Sept. 2026 — Avril 2027</b>Alternance · BTS SIO SISR</div>
+      <div class="exp-body">
+        <h3>Technicien support SAV</h3>
+        <p class="exp-place">Entreprise partenaire — Boulogne-Billancourt</p>
+        <p class="exp-desc">
+          Le quotidien d'un support SAV : préparer les machines, suivre les tickets
+          et remettre les postes d'aplomb — on ne s'ennuie jamais deux jours de suite.
+        </p>
+        <ul class="exp-tasks">
+          <li>Masterisation de players Linux et Windows</li>
+          <li>Création et suivi des tickets dans Jira</li>
+          <li>Dépannage de postes informatiques</li>
+        </ul>
+        <p class="exp-tags">Linux <i>·</i> Windows <i>·</i> Jira <i>·</i> Support</p>
+      </div>
+    </article>
+
+    <article class="exp-item reveal">
+      <div class="exp-date"><b>Janv. — Avril 2023</b>Formation</div>
+      <div class="exp-body">
+        <h3>Formation de technicien d'assistance en informatique</h3>
+        <p class="exp-place">Ressources Formation — Paris</p>
+        <p class="exp-desc">
+          Première vraie immersion : les utilisateurs, les tickets, le rythme du support.
+          On apprend vite qu'un <b>bon suivi</b> vaut mieux qu'une mémoire de fer.
+        </p>
+        <ul class="exp-tasks">
+          <li>Utilisation de l'outil de ticketing Jira</li>
+          <li>Montage et dépannage des postes utilisateurs</li>
+          <li>Partitionnement des disques</li>
+          <li>Installation d'Active Directory et de Windows Server</li>
+        </ul>
+        <p class="exp-tags">Jira <i>·</i> Windows Server <i>·</i> Active Directory <i>·</i> Support N1/N2</p>
+      </div>
+    </article>
+
+    <article class="exp-item reveal">
+      <div class="exp-date"><b>2019</b>Formation</div>
+      <div class="exp-body">
+        <h3>Baccalauréat scientifique, option SVT</h3>
+        <p class="exp-place">Lycée Jeanne d'Arc — Colombes (92700)</p>
+        <p class="exp-desc">Baccalauréat obtenu en 2019, mention Bien.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════ 04 · CERTIFICATIONS ══════════ -->
+<section id="certifications">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 04</span><h2>Certifications</h2></div>
+    <p class="sec-intro reveal">Des cours officiels, un module à la fois : chaque ligne est vérifiable, chaque attestation se garde précieusement.</p>
+
+    <!-- ⚠ CONTENU D'EXEMPLE : ajustez intitulés et statuts -->
+    <div class="certs-grid reveal">
+      <div class="cert-card">
+        <span class="cert-issuer">Cisco Networking Academy</span>
+        <h3>CCNA 1 — Introduction to Networks</h3>
+        <p class="cert-note">Les bases solides : modèles, adressage, routage élémentaire et premiers switchs configurés à la main.</p>
+        <p class="cert-status"><span class="dot wip"></span> En cours</p>
+      </div>
+      <div class="cert-card">
+        <span class="cert-issuer">Cisco Networking Academy</span>
+        <h3><a href="https://www.netacad.com/" target="_blank" rel="noopener" style="color:inherit">Learn Cybersecurity</a></h3>
+        <p class="cert-note">Cours en ligne de Cisco Networking Academy consacré aux fondamentaux de la cybersécurité.</p>
+        <p class="cert-status"><span class="dot wip"></span> En cours</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 05 · PROJETS ══════════ -->
+<section id="projets">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 05</span><h2>Projets</h2></div>
+    <p class="sec-intro reveal">Deux articles à la une — les dossiers complets, avec captures et comptes rendus, sont en salle des archives.</p>
+
+    <!-- ⚠ CONTENU D'EXEMPLE : remplacez par vos vrais projets -->
+    <div class="proj-grid reveal">
+      <article class="proj-card">
+        <div class="proj-top"><span class="proj-no">N°1</span><span class="proj-ctx">Sur le tas<br />personnel</span></div>
+        <h3>Un petit domaine Active Directory, à la maison</h3>
+        <p>
+          Un Windows Server en contrôleur de domaine avec les services DNS et DHCP et des postes clients
+          qui obéissent : de quoi comprendre l'administration au quotidien, erreurs comprises.
+        </p>
+        <p class="proj-tags">AD <i>·</i> DNS <i>·</i> DHCP</p>
+        <a href="projets.html" class="proj-more">Lire l'article <i class="fas fa-arrow-right" style="font-size:.7rem"></i></a>
+      </article>
+      <article class="proj-card">
+        <div class="proj-top"><span class="proj-no">N°2</span><span class="proj-ctx">Projet BTS<br />2<sup>e</sup> année</span></div>
+        <h3>Mise en place d'un pfSense</h3>
+        <p>
+          Installation et configuration d'un pfSense, pare-feu et routeur open source, pour contrôler et sécuriser les flux d'un réseau.
+        </p>
+        <p class="proj-tags">pfSense <i>·</i> Pare-feu <i>·</i> Réseau</p>
+        <a href="projets.html" class="proj-more">Lire l'article <i class="fas fa-arrow-right" style="font-size:.7rem"></i></a>
+      </article>
+    </div>
+
+    <div class="proj-foot reveal">
+      <a href="projets.html" class="btn-line"><i class="fas fa-box-archive"></i> Tous les projets</a>
+      <span class="anno" aria-hidden="true">les dossiers complets sont dans les archives →</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 06 · VEILLE ══════════ -->
+<section id="veille">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 06</span><h2>La revue de presse</h2></div>
+    <p class="sec-intro reveal">
+      Une bonne veille, c'est une habitude : chaque semaine, je passe en revue ces sources
+      et je note ce qui compte pour un futur technicien systèmes &amp; réseaux.
+    </p>
+
+    <div class="press-list reveal">
+      <a class="press-row" href="veille.html#cat-secu">
+        <h3>Sécurité</h3>
+        <span class="src">The Hacker News · Zataz</span>
+        <span class="go"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="press-row" href="veille.html#cat-alerte">
+        <h3>Alertes &amp; CVE</h3>
+        <span class="src">CERT-FR</span>
+        <span class="go"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="press-row" href="veille.html#cat-tech">
+        <h3>Actualités tech</h3>
+        <span class="src">Korben · Next INpact</span>
+        <span class="go"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="press-row" href="veille.html#cat-infra">
+        <h3>Infra &amp; réseaux</h3>
+        <span class="src">LeMagIT</span>
+        <span class="go"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="press-row" href="veille.html#cat-linux">
+        <h3>Linux &amp; open source</h3>
+        <span class="src">LinuxFr</span>
+        <span class="go"><i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+
+    <div class="veille-foot reveal">
+      <a href="veille.html" class="btn-line"><i class="fas fa-newspaper"></i> Toute la veille</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 07 · CV ══════════ -->
+<section id="cv">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 07</span><h2>Pièce jointe</h2></div>
+    <div class="cv-block reveal">
+      <p class="cv-kicker">Dossier de candidature</p>
+      <h3>CV_Hermes_INGOUAKA.pdf</h3>
+      <p>
+        Le parcours complet, les expériences, les compétences et les coordonnées —
+        une page, une mise en page sobre, lisible en trente secondes.
+      </p>
+      <a href="assets/cv/CV_Hermes_INGOUAKA.pdf" download class="btn-ink">
+        <i class="fas fa-download"></i> Télécharger le CV
+      </a>
+      <div class="cv-anno anno" aria-hidden="true">(il se lit encore mieux imprimé, promis)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 08 · LA CORRESPONDANCE ══════════ -->
+<footer id="contact">
+  <div class="wrap">
+    <p class="foot-kicker reveal">Rubrique 08 — La correspondance</p>
+    <p class="foot-title reveal">Écrivez-moi, la boîte aux lettres est ouverte.</p>
+
+    <a href="mailto:hermesingouaka@hotmail.com" class="foot-email reveal">hermesingouaka@hotmail.com</a>
+
+    <div class="foot-rows reveal">
+      <!-- ⚠ Les liens ci-dessous sont des exemples : remplacez-les par vos vrais contacts -->
+      <a href="tel:+33744116516" class="foot-item"><i class="fas fa-phone"></i> 07 44 11 65 16</a>
+      <span class="foot-item"><i class="fas fa-location-dot"></i> Villepinte — Île-de-France</span>
+      <a href="contact.html" class="foot-item"><i class="fas fa-envelope-open-text"></i> Page contact complète</a>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Hermes INGOUAKA — BTS SIO option SISR</span>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <span>Conçu &amp; écrit à la main, en Île-de-France.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── Date du jour, en toutes lettres ─────────────── */
+  (function () {
+    var d = new Date();
+    var s = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('todayDate').textContent = s.charAt(0).toUpperCase() + s.slice(1);
+  })();
+
+  /* ── Mode nuit ───────────────────────────────────── */
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('nightBtn');
+    var icon = document.getElementById('nightIcon');
+
+    function paint() {
+      var dark = root.dataset.theme === 'dark';
+      icon.textContent = '\u2600\uFE0E';
+      btn.title = dark ? 'Revenir au mode jour' : 'Passer en mode nuit';
+    }
+    paint();
+
+    btn.addEventListener('click', function () {
+      if (root.dataset.theme === 'dark') {
+        delete root.dataset.theme;
+        try { localStorage.setItem('hi-theme', 'light'); } catch (e) {}
+      } else {
+        root.dataset.theme = 'dark';
+        try { localStorage.setItem('hi-theme', 'dark'); } catch (e) {}
+      }
+      paint();
+    });
+  })();
+
+  /* ── Menu mobile ─────────────────────────────────── */
+  (function () {
+    var burger = document.getElementById('burger');
+    var links = document.getElementById('navLinks');
+    burger.addEventListener('click', function () { links.classList.toggle('open'); });
+    links.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') links.classList.remove('open');
+    });
+  })();
+
+  /* ── Apparitions douces au défilement ────────────── */
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
