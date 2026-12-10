@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hermes INGOUAKA — Le Journal · Portfolio 2026</title>
+  <meta name="claude:search" content="Portfolio personnel en une page, présenté comme un journal imprimé : à propos, école, compétences, expériences et formation, certifications, projets, veille technologique, CV et contact. Mise en page éditoriale sur fond papier, avec bouton de mode nuit. Aussi appelé site vitrine ou CV en ligne." />
   <meta name="description" content="Portfolio de Hermes INGOUAKA, étudiant en BTS SIO option SISR à l'école Schola Nova, une école à Paris dans le 19e, en alternance à Boulogne-Billancourt. Expériences, certifications, projets et veille — présentés noir sur blanc, comme un journal." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f6f1e6'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23211b12'%3EHI%3C/text%3E%3Crect x='10' y='50' width='44' height='3' fill='%23b7451b'/%3E%3C/svg%3E" />
   <script>
@@ -272,7 +273,7 @@
     .about-anno svg { width: 52px; flex: none; }
 
     /* ── Compétences ──────────────────────────────── */
-    .skills-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
+    .skills-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
     .skill-col h3 {
       font: 600 .74rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase;
       color: var(--accent); margin-bottom: 16px; padding-bottom: 12px;
@@ -320,7 +321,7 @@
     .certs-anno { margin-top: 26px; text-align: right; }
 
     /* ── Projets ──────────────────────────────────── */
-    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .proj-card {
       border: 1px solid var(--rule); padding: 26px 26px 22px;
       display: flex; flex-direction: column; gap: 12px;
@@ -392,10 +393,17 @@
     .foot-bottom a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
     .foot-bottom a:hover { color: var(--accent); border-color: var(--accent); }
 
+    .ext { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule-strong); transition: color .2s, border-color .2s; }
+    .ext:hover { color: var(--accent); border-color: var(--accent); }
     /* ── Responsive ───────────────────────────────── */
+    @media (max-width: 1180px) and (min-width: 921px) {
+      .nav-links { gap: 13px; }
+      .brand-no { display: none; }
+    }
     @media (max-width: 1020px) {
       .skills-cols { grid-template-columns: repeat(2, 1fr); }
       .proj-grid { grid-template-columns: repeat(2, 1fr); }
+      .proj-grid .proj-card:last-child { grid-column: 1 / -1; }
     }
     @media (max-width: 920px) {
       .nav-links {
@@ -442,12 +450,15 @@
     <nav>
       <ul class="nav-links" id="navLinks">
         <li><a href="#apropos">À propos</a></li>
+        <li><a href="#ecole">L'école</a></li>
         <li><a href="#competences">Compétences</a></li>
+        <li><a href="#formation">Formation</a></li>
         <li><a href="#experiences">Expériences</a></li>
         <li><a href="#certifications">Certifications</a></li>
         <li><a href="#projets">Projets</a></li>
         <li><a href="#veille">Veille</a></li>
         <li><a href="#cv">CV</a></li>
+        <li><a href="#synthese">Synthèse</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -464,7 +475,6 @@
 <section class="hero" id="haut" style="padding-bottom: 30px;">
   <div class="wrap">
     <div class="dateline">
-      <span>Portfolio &amp; journal de bord</span>
       <span id="todayDate">—</span>
       <span>Villepinte (93) — France</span>
     </div>
@@ -474,14 +484,6 @@
       <h1>Hermes<br />INGOUAKA</h1>
       <p class="subtitle"><span class="dash">—&nbsp;</span>Technicien support SAV en alternance<span class="dash">&nbsp;—</span></p>
 
-      <!-- Annotation manuscrite -->
-      <div class="anno-hero" aria-hidden="true">
-        oui, c'est<br />mon vrai nom&nbsp;!
-        <svg viewBox="0 0 100 80" class="hand-arrow" fill="none">
-          <path d="M88 6 C 64 26, 52 44, 22 66" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M38 60 L20 68 L40 74" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </div>
     </div>
 
     <div class="hero-grid">
@@ -510,13 +512,16 @@
         <h3>Au sommaire</h3>
         <ol>
           <li><a href="#apropos"><span class="t-no">01</span> À propos <span class="t-dots"></span> <span class="t-pg">p. 01</span></a></li>
-          <li><a href="#competences"><span class="t-no">02</span> Compétences <span class="t-dots"></span> <span class="t-pg">p. 02</span></a></li>
-          <li><a href="#experiences"><span class="t-no">03</span> Expériences &amp; formation <span class="t-dots"></span> <span class="t-pg">p. 03</span></a></li>
-          <li><a href="#certifications"><span class="t-no">04</span> Certifications <span class="t-dots"></span> <span class="t-pg">p. 04</span></a></li>
-          <li><a href="#projets"><span class="t-no">05</span> Projets <span class="t-dots"></span> <span class="t-pg">p. 05</span></a></li>
-          <li><a href="#veille"><span class="t-no">06</span> Veille technologique <span class="t-dots"></span> <span class="t-pg">p. 06</span></a></li>
-          <li><a href="#cv"><span class="t-no">07</span> Le CV, en pièce jointe <span class="t-dots"></span> <span class="t-pg">p. 07</span></a></li>
-          <li><a href="#contact"><span class="t-no">08</span> La correspondance <span class="t-dots"></span> <span class="t-pg">p. 08</span></a></li>
+          <li><a href="#ecole"><span class="t-no">02</span> L'école Schola Nova <span class="t-dots"></span> <span class="t-pg">p. 02</span></a></li>
+          <li><a href="#competences"><span class="t-no">03</span> Compétences <span class="t-dots"></span> <span class="t-pg">p. 03</span></a></li>
+          <li><a href="#formation"><span class="t-no">04</span> Formation <span class="t-dots"></span> <span class="t-pg">p. 04</span></a></li>
+          <li><a href="#experiences"><span class="t-no">05</span> Expériences <span class="t-dots"></span> <span class="t-pg">p. 05</span></a></li>
+          <li><a href="#certifications"><span class="t-no">06</span> Certifications <span class="t-dots"></span> <span class="t-pg">p. 06</span></a></li>
+          <li><a href="#projets"><span class="t-no">07</span> Projets <span class="t-dots"></span> <span class="t-pg">p. 07</span></a></li>
+          <li><a href="#veille"><span class="t-no">08</span> Veille technologique <span class="t-dots"></span> <span class="t-pg">p. 08</span></a></li>
+          <li><a href="#cv"><span class="t-no">09</span> Le CV, en pièce jointe <span class="t-dots"></span> <span class="t-pg">p. 09</span></a></li>
+          <li><a href="#synthese"><span class="t-no">10</span> Le tableau de synthèse <span class="t-dots"></span> <span class="t-pg">p. 10</span></a></li>
+          <li><a href="#contact"><span class="t-no">11</span> La correspondance <span class="t-dots"></span> <span class="t-pg">p. 11</span></a></li>
         </ol>
       </aside>
     </div>
@@ -532,7 +537,7 @@
         <p class="dropcap">
           Tout a commencé avec un vieil ordinateur traînant au fond du salon — démonté, remonté,
           formaté plus de fois que je ne saurais le dire. Depuis, la curiosité n'est jamais retombée :
-          elle s'appelle aujourd'hui <span class="hl">BTS SIO, option SISR</span>, à l'école Schola Nova, une école à Paris, dans le 19<sup>e</sup>.
+          elle s'appelle aujourd'hui <span class="hl">BTS SIO, option SISR</span>, à l'école <a href="https://scholanova-group.org/" target="_blank" rel="noopener" class="ext">Schola Nova</a>, une école à Paris, dans le 19<sup>e</sup>.
         </p>
         <p>
           Sur cette page, je fais les choses à l'ancienne : des rubriques, des titres, des filets fins.
@@ -541,8 +546,7 @@
           écrits à la main, sans générateur de texte et sans effets holographiques.
         </p>
         <p>
-          <!-- À ajuster si besoin : la phrase sur l'alternance et le lab -->
-          En alternance à Boulogne-Billancourt le jour, sur un petit lab maison le soir :
+          En alternance chez <a href="https://www.cegedim-media.fr/" target="_blank" rel="noopener" class="ext">Cegedim Media</a>, à Boulogne-Billancourt, une semaine sur deux :
           j'apprends le métier sur de vraies infrastructures, je casse, je répare — et j'apprends le plus.
         </p>
       </div>
@@ -552,7 +556,7 @@
             <span class="hi">H<em>.</em>I<em>.</em></span>
           </div>
           <figcaption class="press-caption">
-            Hermes INGOUAKA, 26 ans, rédacteur en chef de ce journal — et futur administrateur système.
+            Hermes INGOUAKA, 26 ans, futur administrateur système.
           </figcaption>
         </figure>
         <div class="id-card">
@@ -560,120 +564,122 @@
             <dt>Nom</dt><dd>Hermes INGOUAKA</dd>
             <dt>Âge</dt><dd>26 ans</dd>
             <dt>Ville</dt><dd>Villepinte (93), France</dd>
-            <dt>Formation</dt><dd>BTS SIO — SISR, Schola Nova (Paris 19<sup>e</sup>)</dd>
-            <dt>Alternance</dt><dd>Boulogne-Billancourt (92)</dd>
+            <dt>Formation</dt><dd>BTS SIO — SISR, <a href="https://scholanova-group.org/" target="_blank" rel="noopener" class="ext">Schola Nova</a> (Paris 19<sup>e</sup>)</dd>
+            <dt>Alternance</dt><dd><a href="https://www.cegedim-media.fr/" target="_blank" rel="noopener" class="ext">Cegedim Media</a>, Boulogne-Billancourt (92)</dd>
+            <dt>Langues</dt><dd>Français (natif) · Anglais B2 · Espagnol B1</dd>
+            <dt>Intérêts</dt><dd>Cinéma · Sport · Lecture</dd>
           </dl>
-        </div>
-        <div class="about-anno anno" aria-hidden="true">
-          <svg viewBox="0 0 100 80" class="hand-arrow" fill="none">
-            <path d="M10 8 C 34 24, 52 40, 78 62" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M62 58 L80 64 L72 46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          la photo officielle, c'est pour la prochaine édition&nbsp;!
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════ 02 · COMPÉTENCES ══════════ -->
+<!-- ══════════ 02 · L'ÉCOLE SCHOLA NOVA ══════════ -->
+<section id="ecole">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 02</span><h2>L'école Schola Nova</h2></div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          Je prépare mon <span class="hl">BTS SIO, option SISR</span> à l'école <a href="https://scholanova-group.org/" target="_blank" rel="noopener" class="ext">Schola Nova</a>, à Paris, dans le 19<sup>e</sup> arrondissement.
+          La formation se déroule en alternance, de 2025 à 2027, au rythme d'une semaine à l'école et d'une semaine en entreprise.
+        </p>
+        <p>
+          Côté entreprise, je suis technicien SAV chez <a href="https://www.cegedim-media.fr/" target="_blank" rel="noopener" class="ext">Cegedim Media</a>, à Boulogne-Billancourt :
+          c'est là que je mets en pratique ce que j'apprends en cours.
+        </p>
+      </div>
+      <div class="reveal">
+        <div class="id-card" style="margin-top:0">
+          <dl>
+            <dt>École</dt><dd><a href="https://scholanova-group.org/" target="_blank" rel="noopener" class="ext">Schola Nova</a></dd>
+            <dt>Ville</dt><dd>Paris (19<sup>e</sup>)</dd>
+            <dt>Diplôme</dt><dd>BTS SIO — option SISR</dd>
+            <dt>Période</dt><dd>2025 – 2027</dd>
+            <dt>Rythme</dt><dd>1 semaine école / 1 semaine entreprise</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 03 · COMPÉTENCES ══════════ -->
 <section id="competences">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-no">Rubrique 02</span><h2>Compétences</h2></div>
-    <p class="sec-intro reveal">Quatre cahiers, quatre rubriques. Les listes évoluent au fil des cours, de l'alternance et des soirées Linux.</p>
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 03</span><h2>Compétences</h2></div>
+    <p class="sec-intro reveal">Trois rubriques. Les listes évoluent au fil des cours et de l'alternance.</p>
 
     <div class="skills-cols reveal">
       <div class="skill-col">
         <h3>Réseaux</h3>
         <ul>
-          <li>Switching &amp; routage</li>
-          <li>VLAN &amp; trunk 802.1Q</li>
-          <li>TCP/IP, DNS, DHCP</li>
-          <li>Cisco IOS (bases)</li>
+          <li>DNS</li>
+          <li>DHCP</li>
+          <li>Cisco Packet Tracer</li>
         </ul>
       </div>
       <div class="skill-col">
         <h3>Systèmes</h3>
         <ul>
-          <li>Windows Server</li>
+          <li>Windows Server 2022</li>
           <li>Active Directory</li>
-          <li>Debian / Ubuntu</li>
-          <li>Proxmox &amp; virtualisation</li>
+          <li>Ubuntu</li>
         </ul>
       </div>
       <div class="skill-col">
-        <h3>Sécurité</h3>
-        <ul>
-          <li>Sauvegardes 3-2-1</li>
-        </ul>
-      </div>
-      <div class="skill-col">
-        <h3>Outils &amp; atelier</h3>
+        <h3>Outils</h3>
         <ul>
           <li>Jira (tickets &amp; suivi)</li>
-          <li>VirtualBox / VMware</li>
+          <li>VMware Workstation</li>
+          <li>PuTTY</li>
         </ul>
       </div>
     </div>
 
-    <div class="skills-anno anno reveal" aria-hidden="true">
-      <svg viewBox="0 0 100 80" class="hand-arrow" fill="none">
-        <path d="M50 74 C 46 52, 50 32, 58 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-        <path d="M44 22 L58 8 L64 26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      pas de barres de progression ici — en vrai, on apprend tous les jours.
-    </div>
   </div>
 </section>
 
-<!-- ══════════ 03 · EXPÉRIENCES ══════════ -->
-<section id="experiences">
+<!-- ══════════ 04 · FORMATION ══════════ -->
+<section id="formation">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-no">Rubrique 03</span><h2>Expériences &amp; formation</h2></div>
-    <p class="sec-intro reveal">La chronologie, du plus récent au plus ancien — comme aux informations.</p>
-
-    <!-- ⚠ À COMPLÉTER : remplacez « Entreprise partenaire » par le vrai nom de votre entreprise d'alternance -->
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 04</span><h2>Formation</h2></div>
     <article class="exp-item reveal">
-      <div class="exp-date"><b>Sept. 2026 — Avril 2027</b>Alternance · BTS SIO SISR</div>
+      <div class="exp-date"><b>2025 — 2027</b>Formation · Alternance</div>
       <div class="exp-body">
-        <h3>Technicien support SAV</h3>
-        <p class="exp-place">Entreprise partenaire — Boulogne-Billancourt</p>
-        <p class="exp-desc">
-          Le quotidien d'un support SAV : préparer les machines, suivre les tickets
-          et remettre les postes d'aplomb — on ne s'ennuie jamais deux jours de suite.
-        </p>
-        <ul class="exp-tasks">
-          <li>Masterisation de players Linux et Windows</li>
-          <li>Création et suivi des tickets dans Jira</li>
-          <li>Dépannage de postes informatiques</li>
-        </ul>
-        <p class="exp-tags">Linux <i>·</i> Windows <i>·</i> Jira <i>·</i> Support</p>
+        <h3>BTS SIO, option SISR</h3>
+        <p class="exp-place"><a href="https://scholanova-group.org/" target="_blank" rel="noopener" class="ext">Schola Nova</a> — Paris 19<sup>e</sup></p>
+        <p class="exp-desc">Formation en alternance, au rythme d'une semaine à l'école et d'une semaine en entreprise.</p>
       </div>
     </article>
 
     <article class="exp-item reveal">
-      <div class="exp-date"><b>Janv. — Avril 2023</b>Formation</div>
+      <div class="exp-date"><b>Janv. — Sept. 2025</b>Formation</div>
       <div class="exp-body">
-        <h3>Formation de technicien d'assistance en informatique</h3>
+        <h3>Technicien supérieur systèmes et réseaux</h3>
+        <p class="exp-place"><a href="https://scholanova-group.org/" target="_blank" rel="noopener" class="ext">Schola Nova</a> — Paris 19<sup>e</sup></p>
+      </div>
+    </article>
+
+    <article class="exp-item reveal">
+      <div class="exp-date"><b>Juin — Août 2023</b>Formation · Stage</div>
+      <div class="exp-body">
+        <h3>Technicien d'assistance informatique</h3>
         <p class="exp-place">Ressources Formation — Paris</p>
-        <p class="exp-desc">
-          Première vraie immersion : les utilisateurs, les tickets, le rythme du support.
-          On apprend vite qu'un <b>bon suivi</b> vaut mieux qu'une mémoire de fer.
-        </p>
         <ul class="exp-tasks">
-          <li>Utilisation de l'outil de ticketing Jira</li>
-          <li>Montage et dépannage des postes utilisateurs</li>
-          <li>Partitionnement des disques</li>
-          <li>Installation d'Active Directory et de Windows Server</li>
+          <li>Assister et dépanner les utilisateurs</li>
+          <li>Installer, déployer et personnaliser un poste utilisateur</li>
+          <li>Intervenir sur les composants matériels d'un ordinateur fixe ou mobile</li>
         </ul>
-        <p class="exp-tags">Jira <i>·</i> Windows Server <i>·</i> Active Directory <i>·</i> Support N1/N2</p>
+        <p class="exp-tags">Support <i>·</i> Postes utilisateurs <i>·</i> Matériel</p>
       </div>
     </article>
 
     <article class="exp-item reveal">
       <div class="exp-date"><b>2019</b>Formation</div>
       <div class="exp-body">
-        <h3>Baccalauréat scientifique, option SVT</h3>
+        <h3>Baccalauréat général, option SVT</h3>
         <p class="exp-place">Lycée Jeanne d'Arc — Colombes (92700)</p>
         <p class="exp-desc">Baccalauréat obtenu en 2019, mention Bien.</p>
       </div>
@@ -681,10 +687,42 @@
   </div>
 </section>
 
-<!-- ══════════ 04 · CERTIFICATIONS ══════════ -->
+<!-- ══════════ 05 · EXPÉRIENCES ══════════ -->
+<section id="experiences">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 05</span><h2>Expériences</h2></div>
+    <article class="exp-item reveal">
+      <div class="exp-date"><b>2025 — 2027</b>Alternance</div>
+      <div class="exp-body">
+        <h3>Technicien support SAV</h3>
+        <p class="exp-place"><a href="https://www.cegedim-media.fr/" target="_blank" rel="noopener" class="ext">Cegedim Media</a> — Boulogne-Billancourt</p>
+        <p class="exp-desc">
+          Rythme d'une semaine en entreprise, une semaine à l'école : le quotidien d'un support SAV,
+          entre tickets, machines à préparer et utilisateurs à dépanner.
+        </p>
+        <ul class="exp-tasks">
+          <li>Création et suivi de tickets via Jira</li>
+          <li>Masterisation de players sous Windows et Linux</li>
+          <li>Dépannage et résolution de problèmes utilisateurs</li>
+        </ul>
+        <p class="exp-tags">Linux <i>·</i> Windows <i>·</i> Jira <i>·</i> Support</p>
+      </div>
+    </article>
+
+    <article class="exp-item reveal">
+      <div class="exp-date"><b>2021 — 2022</b>Expérience</div>
+      <div class="exp-body">
+        <h3>Équipier polyvalent</h3>
+        <p class="exp-place">McDonald's — Tremblay-en-France</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════ 06 · CERTIFICATIONS ══════════ -->
 <section id="certifications">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-no">Rubrique 04</span><h2>Certifications</h2></div>
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 06</span><h2>Certifications</h2></div>
     <p class="sec-intro reveal">Des cours officiels, un module à la fois : chaque ligne est vérifiable, chaque attestation se garde précieusement.</p>
 
     <!-- ⚠ CONTENU D'EXEMPLE : ajustez intitulés et statuts -->
@@ -697,31 +735,31 @@
       </div>
       <div class="cert-card">
         <span class="cert-issuer">Cisco Networking Academy</span>
-        <h3><a href="https://www.netacad.com/" target="_blank" rel="noopener" style="color:inherit">Learn Cybersecurity</a></h3>
-        <p class="cert-note">Cours en ligne de Cisco Networking Academy consacré aux fondamentaux de la cybersécurité.</p>
-        <p class="cert-status"><span class="dot wip"></span> En cours</p>
+        <h3><a href="assets/certifications/Certificat_Introduction_Cybersecurity.pdf" target="_blank" rel="noopener" style="color:inherit">Introduction to Cybersecurity</a></h3>
+        <p class="cert-note">Les bases de la cybersécurité : menaces et attaques les plus courantes, protection en ligne et protection d'une organisation.</p>
+        <p class="cert-status"><span class="dot ok"></span> Obtenue — déc. 2026</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════ 05 · PROJETS ══════════ -->
+<!-- ══════════ 07 · PROJETS ══════════ -->
 <section id="projets">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-no">Rubrique 05</span><h2>Projets</h2></div>
-    <p class="sec-intro reveal">Deux articles à la une — les dossiers complets, avec captures et comptes rendus, sont en salle des archives.</p>
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 07</span><h2>Projets</h2></div>
+    <p class="sec-intro reveal">Trois articles à la une — les dossiers complets, avec captures et comptes rendus, sont en salle des archives.</p>
 
     <!-- ⚠ CONTENU D'EXEMPLE : remplacez par vos vrais projets -->
     <div class="proj-grid reveal">
       <article class="proj-card">
-        <div class="proj-top"><span class="proj-no">N°1</span><span class="proj-ctx">Sur le tas<br />personnel</span></div>
-        <h3>Un petit domaine Active Directory, à la maison</h3>
+        <div class="proj-top"><span class="proj-no">N°1</span><span class="proj-ctx">Travail<br />pratique</span></div>
+        <h3>Active Directory, DNS et DHCP sous Windows Server</h3>
         <p>
-          Un Windows Server en contrôleur de domaine avec les services DNS et DHCP et des postes clients
-          qui obéissent : de quoi comprendre l'administration au quotidien, erreurs comprises.
+          Déploiement d'un contrôleur de domaine Windows Server pour le domaine stadiumcompany.com,
+          avec les services DNS et DHCP, puis organisation de l'annuaire en unités d'organisation.
         </p>
         <p class="proj-tags">AD <i>·</i> DNS <i>·</i> DHCP</p>
-        <a href="projets.html" class="proj-more">Lire l'article <i class="fas fa-arrow-right" style="font-size:.7rem"></i></a>
+        <a href="assets/projets/Projet1_AD_DNS_DHCP.pdf" target="_blank" rel="noopener" class="proj-more">Lire le compte rendu (PDF) <i class="fas fa-arrow-right" style="font-size:.7rem"></i></a>
       </article>
       <article class="proj-card">
         <div class="proj-top"><span class="proj-no">N°2</span><span class="proj-ctx">Projet BTS<br />2<sup>e</sup> année</span></div>
@@ -730,64 +768,45 @@
           Installation et configuration d'un pfSense, pare-feu et routeur open source, pour contrôler et sécuriser les flux d'un réseau.
         </p>
         <p class="proj-tags">pfSense <i>·</i> Pare-feu <i>·</i> Réseau</p>
-        <a href="projets.html" class="proj-more">Lire l'article <i class="fas fa-arrow-right" style="font-size:.7rem"></i></a>
+      </article>
+      <article class="proj-card">
+        <div class="proj-top"><span class="proj-no">N°3</span><span class="proj-ctx">En<br />alternance</span></div>
+        <h3>Masterisation des postes par le réseau</h3>
+        <p>
+          Un serveur FOG Project sous Ubuntu copie le master Windows sur jusqu'à 15 Players en même temps,
+          par le réseau et sans clé USB : 2 séries au lieu de 4 pour préparer 30 Players.
+        </p>
+        <p class="proj-tags">FOG Project <i>·</i> Ubuntu 24.04 <i>·</i> Multicast <i>·</i> PXE</p>
+        <a href="assets/projets/Projet3_Banc_de_clonage_FOG.pdf" target="_blank" rel="noopener" class="proj-more">Lire la procédure (PDF) <i class="fas fa-arrow-right" style="font-size:.7rem"></i></a>
       </article>
     </div>
 
-    <div class="proj-foot reveal">
-      <a href="projets.html" class="btn-line"><i class="fas fa-box-archive"></i> Tous les projets</a>
-      <span class="anno" aria-hidden="true">les dossiers complets sont dans les archives →</span>
-    </div>
   </div>
 </section>
 
-<!-- ══════════ 06 · VEILLE ══════════ -->
+<!-- ══════════ 08 · VEILLE ══════════ -->
 <section id="veille">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-no">Rubrique 06</span><h2>La revue de presse</h2></div>
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 08</span><h2>La revue de presse</h2></div>
     <p class="sec-intro reveal">
-      Une bonne veille, c'est une habitude : chaque semaine, je passe en revue ces sources
-      et je note ce qui compte pour un futur technicien systèmes &amp; réseaux.
+      Le sujet de ma veille technologique : l'utilisation de l'intelligence artificielle dans la conduite,
+      de l'aide à la conduite jusqu'à la conduite autonome.
     </p>
 
     <div class="press-list reveal">
-      <a class="press-row" href="veille.html#cat-secu">
-        <h3>Sécurité</h3>
-        <span class="src">The Hacker News · Zataz</span>
+      <a class="press-row" href="https://www.ultralytics.com/fr/blog/ai-in-self-driving-cars" target="_blank" rel="noopener">
+        <h3>L'IA dans les voitures autonomes : vision par ordinateur et YOLOv8</h3>
+        <span class="src">Ultralytics — comment l'IA et la vision par ordinateur aident un véhicule à percevoir son environnement et à décider en temps réel.</span>
         <span class="go"><i class="fas fa-arrow-right"></i></span>
       </a>
-      <a class="press-row" href="veille.html#cat-alerte">
-        <h3>Alertes &amp; CVE</h3>
-        <span class="src">CERT-FR</span>
-        <span class="go"><i class="fas fa-arrow-right"></i></span>
-      </a>
-      <a class="press-row" href="veille.html#cat-tech">
-        <h3>Actualités tech</h3>
-        <span class="src">Korben · Next INpact</span>
-        <span class="go"><i class="fas fa-arrow-right"></i></span>
-      </a>
-      <a class="press-row" href="veille.html#cat-infra">
-        <h3>Infra &amp; réseaux</h3>
-        <span class="src">LeMagIT</span>
-        <span class="go"><i class="fas fa-arrow-right"></i></span>
-      </a>
-      <a class="press-row" href="veille.html#cat-linux">
-        <h3>Linux &amp; open source</h3>
-        <span class="src">LinuxFr</span>
-        <span class="go"><i class="fas fa-arrow-right"></i></span>
-      </a>
-    </div>
-
-    <div class="veille-foot reveal">
-      <a href="veille.html" class="btn-line"><i class="fas fa-newspaper"></i> Toute la veille</a>
     </div>
   </div>
 </section>
 
-<!-- ══════════ 07 · CV ══════════ -->
+<!-- ══════════ 09 · CV ══════════ -->
 <section id="cv">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-no">Rubrique 07</span><h2>Pièce jointe</h2></div>
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 09</span><h2>Pièce jointe</h2></div>
     <div class="cv-block reveal">
       <p class="cv-kicker">Dossier de candidature</p>
       <h3>CV_Hermes_INGOUAKA.pdf</h3>
@@ -795,33 +814,47 @@
         Le parcours complet, les expériences, les compétences et les coordonnées —
         une page, une mise en page sobre, lisible en trente secondes.
       </p>
-      <a href="assets/cv/CV_Hermes_INGOUAKA.pdf" download class="btn-ink">
-        <i class="fas fa-download"></i> Télécharger le CV
+      <a href="assets/cv/CV_Hermes_INGOUAKA.pdf" target="_blank" rel="noopener" class="btn-ink">
+        <i class="fas fa-file-pdf"></i> Ouvrir le CV (PDF)
       </a>
-      <div class="cv-anno anno" aria-hidden="true">(il se lit encore mieux imprimé, promis)</div>
     </div>
   </div>
 </section>
 
-<!-- ══════════ 08 · LA CORRESPONDANCE ══════════ -->
+<!-- ══════════ 10 · TABLEAU DE SYNTHÈSE ══════════ -->
+<section id="synthese">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">Rubrique 10</span><h2>Tableau de synthèse</h2></div>
+    <div class="cv-block reveal">
+      <p class="cv-kicker">Épreuve E4 · BTS SIO, session 2027</p>
+      <h3>Tableau_de_synthese_Hermes_INGOUAKA.xlsx</h3>
+      <p>
+        Le tableau de synthèse de mes réalisations professionnelles, avec les compétences associées,
+        à télécharger au format Excel.
+      </p>
+      <a href="assets/synthese/Tableau_de_synthese_Hermes_INGOUAKA.xlsx" download="Tableau_de_synthese_Hermes_INGOUAKA.xlsx" class="btn-ink">
+        <i class="fas fa-file-excel"></i> Télécharger le tableau (Excel)
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 11 · LA CORRESPONDANCE ══════════ -->
 <footer id="contact">
   <div class="wrap">
-    <p class="foot-kicker reveal">Rubrique 08 — La correspondance</p>
+    <p class="foot-kicker reveal">Rubrique 11 — La correspondance</p>
     <p class="foot-title reveal">Écrivez-moi, la boîte aux lettres est ouverte.</p>
 
     <a href="mailto:hermesingouaka@hotmail.com" class="foot-email reveal">hermesingouaka@hotmail.com</a>
 
     <div class="foot-rows reveal">
-      <!-- ⚠ Les liens ci-dessous sont des exemples : remplacez-les par vos vrais contacts -->
       <a href="tel:+33744116516" class="foot-item"><i class="fas fa-phone"></i> 07 44 11 65 16</a>
       <span class="foot-item"><i class="fas fa-location-dot"></i> Villepinte — Île-de-France</span>
-      <a href="contact.html" class="foot-item"><i class="fas fa-envelope-open-text"></i> Page contact complète</a>
     </div>
 
     <div class="foot-bottom">
       <span>© 2026 Hermes INGOUAKA — BTS SIO option SISR</span>
-      <a href="mentions-legales.html">Mentions légales</a>
-      <span>Conçu &amp; écrit à la main, en Île-de-France.</span>
+      <span>Réalisé avec un peu d'IA, en Île-de-France.</span>
     </div>
   </div>
 </footer>
